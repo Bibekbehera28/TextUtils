@@ -35,9 +35,7 @@ export default function TextForm({heading,Mode,showAlert}) {
     }
 
     const handleCopy = () => {
-        var text = document.getElementById("myBox");
-        text.select();
-        navigator.clipboard.writeText(text.value);
+        navigator.clipboard.writeText(text);
         showAlert("Text is copied to clipboard","success")
     }
     const [text,setText] = useState("");
@@ -47,15 +45,15 @@ export default function TextForm({heading,Mode,showAlert}) {
     return (
     <>
     <div className="container" style={{color : Mode === "dark" ? "white" : "black"}}>
-        <h1>{heading}</h1>
+        <h1 className='mb 4'>{heading}</h1>
         <div className="mb-3">
         <textarea className="form-control" value = {text} style={{backgroundColor : Mode === "dark" ? "#393E46" : "white", color : Mode === "dark" ? "white" : "black"}} onChange = {handleOnChange} id="myBox" rows="10"></textarea>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleUpClick}>Upper Case</button>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleLpClick}>Lower Case</button>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleClearClick}>Clear</button>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleTitleCase}>Title Case</button>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleCopy}>Copy</button>
-        <button className="btn btn-secondary my-3 me-2" onClick={handleExtraSpace}>Remove Extra Space</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleUpClick}>Upper Case</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleLpClick}>Lower Case</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleClearClick}>Clear</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleTitleCase}>Title Case</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleCopy}>Copy</button>
+        <button disabled = {text.length === 0} className="btn btn-secondary my-3 me-2" onClick={handleExtraSpace}>Remove Extra Space</button>
         </div>
     </div>
     <div className="container my-3" style={{color :  Mode === "dark" ? "white" : "black"}}>

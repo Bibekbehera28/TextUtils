@@ -40,8 +40,8 @@ function App() {
 
       <div className="container my-3">
         <Routes>
-          <Route exat path="/" element={<TextForm showAlert={showAlert} heading="Enter the text to analyze below" Mode={Mode} />} />
-          <Route exat path="/about" element={<About />} />
+          <Route exat path="/" element={<TextForm showAlert={showAlert} heading="Try TextUtils - Word Counter, Character Counter, Remove Extra Spaces" Mode={Mode} />} />
+          <Route exat path="/about" element={<About Mode = {Mode} />} />
         </Routes>
       </div>
     </Router>

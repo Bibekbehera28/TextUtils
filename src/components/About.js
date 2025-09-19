@@ -1,28 +1,32 @@
-import React, { useState } from "react";
 
-export default function About() {
-    const [myStyle, setMyStyle] = useState({
-        color: "black",
-        backgroundColor: "white"
-    })
+export default function About({Mode}) {
+    // const [myStyle, setMyStyle] = useState({
+    //     color: "black",
+    //     backgroundColor: "white"
+    // })
 
-    const [btnText, setBtnText] = useState("Dark Mode")
-    const toggleStyle = () => {
-        if (myStyle.color === "black") {
-            setMyStyle({
-                color: "white",
-                backgroundColor: "black",
-                border: "1px solid white"
-            })
-            setBtnText("Light Mode")
-        } else {
-            setMyStyle({
-                color: "black",
-                backgroundColor: "white",
-                border: "1px solid black"
-            })
-            setBtnText("Dark Mode")
-        }
+    // const [btnText, setBtnText] = useState("Dark Mode")
+    // const toggleStyle = () => {
+    //     if (myStyle.color === "black") {
+    //         setMyStyle({
+    //             color: "white",
+    //             backgroundColor: "black",
+    //             border: "1px solid white"
+    //         })
+    //         setBtnText("Light Mode")
+    //     } else {
+    //         setMyStyle({
+    //             color: "black",
+    //             backgroundColor: "white",
+    //             border: "1px solid black"
+    //         })
+    //         setBtnText("Dark Mode")
+    //     }
+    // }
+
+    const myStyle = {
+        color : Mode === "dark" ? "white" : "black",
+        backgroundColor : Mode === "dark" ? "#393E46" : "white"
     }
     return (
         <div className="container" style={myStyle}>
@@ -39,7 +43,7 @@ export default function About() {
                             aria-expanded="true"
                             aria-controls="collapseOne"
                         >
-                            Accordion Item #1
+                            <bold>Our Mission</bold>
                         </button>
                     </h2>
                     <div
@@ -48,14 +52,7 @@ export default function About() {
                         data-bs-parent="#accordionExample"
                     >
                         <div className="accordion-body">
-                            <strong>This is the first item’s accordion body.</strong> It is
-                            shown by default, until the collapse plugin adds the appropriate
-                            classes that we use to style each element. These classes control
-                            the overall appearance, as well as the showing and hiding via CSS
-                            transitions. You can modify any of this with custom CSS or
-                            overriding our default variables. It’s also worth noting that just
-                            about any HTML can go within the <code>.accordion-body</code>,
-                            though the transition does limit overflow.
+                            Empowering Text, One Tool at a Time At Text Utils, our mission is to simplify and supercharge your text editing experience. Whether you're a student, developer, writer, or just someone who loves clean formatting, our tools are designed to help you transform, analyze, and optimize text effortlessly. We believe that great text tools should be fast, intuitive, and accessible to everyone.
                         </div>
                     </div>
                 </div>
@@ -70,7 +67,7 @@ export default function About() {
                             aria-expanded="false"
                             aria-controls="collapseTwo"
                         >
-                            Accordion Item #2
+                           <bold>What We Offer</bold>
                         </button>
                     </h2>
                     <div
@@ -79,14 +76,7 @@ export default function About() {
                         data-bs-parent="#accordionExample"
                     >
                         <div className="accordion-body">
-                            <strong>This is the second item’s accordion body.</strong> It is
-                            hidden by default, until the collapse plugin adds the appropriate
-                            classes that we use to style each element. These classes control
-                            the overall appearance, as well as the showing and hiding via CSS
-                            transitions. You can modify any of this with custom CSS or
-                            overriding our default variables. It’s also worth noting that just
-                            about any HTML can go within the <code>.accordion-body</code>,
-                            though the transition does limit overflow.
+                            Smart Utilities for Smarter Text Text Utils provides a suite of powerful features including case conversion, whitespace trimming, word and character counting, and more. Our tools are built to handle everyday text tasks with precision and speed. Whether you're cleaning up messy input or preparing content for publishing, Text Utils has you covered.
                         </div>
                     </div>
                 </div>
@@ -101,7 +91,7 @@ export default function About() {
                             aria-expanded="false"
                             aria-controls="collapseThree"
                         >
-                            Accordion Item #3
+                            <bold>Why Choose Us</bold>
                         </button>
                     </h2>
                     <div
@@ -110,21 +100,14 @@ export default function About() {
                         data-bs-parent="#accordionExample"
                     >
                         <div className="accordion-body">
-                            <strong>This is the third item’s accordion body.</strong> It is
-                            hidden by default, until the collapse plugin adds the appropriate
-                            classes that we use to style each element. These classes control
-                            the overall appearance, as well as the showing and hiding via CSS
-                            transitions. You can modify any of this with custom CSS or
-                            overriding our default variables. It’s also worth noting that just
-                            about any HTML can go within the <code>.accordion-body</code>,
-                            though the transition does limit overflow.
+                            We focus on performance and simplicity. Text Utils is lightweight, responsive, and built with user experience in mind. No clutter, no distractions—just the tools you need, right when you need them. Plus, we're constantly improving based on your feedback to make sure our platform evolves with your needs.
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="container my-3">
+            {/* <div className="container my-3">
                 <button onClick={toggleStyle} type="button" class="btn btn-primary">{btnText}</button>
-            </div>
+            </div> */}
         </div>
     );
 }
